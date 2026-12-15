@@ -1,5 +1,6 @@
 @use 'variables' as *;
 
+
 .shows-section {
     margin-top: 40px;
 
@@ -108,4 +109,20 @@
     color: white;
     text-decoration: none;
     border-radius: 6px;
+}
+
+.favorite-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #333333;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background-color: $primary-color;
+    }
 }

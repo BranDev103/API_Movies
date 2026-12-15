@@ -35,28 +35,44 @@ async function loadShows() {
       card.classList.add("show-card");
 
       card.innerHTML = `
-                <img
-                    src="${image}"
-                    alt="${show.name}"
-                    class="show-card__image"
-                >
 
-                <div class="show-card__info">
+    <img
+        src="${image}"
+        alt="${show.name}"
+        class="show-card__image"
+    >
 
-                    <h3 class="show-card__title">
-                        ${show.name}
-                    </h3>
+    <div class="show-card__info">
 
-                    <p class="show-card__rating">
-                        ⭐ ${rating}
-                    </p>
+        <h3 class="show-card__title">
+            ${show.name}
+        </h3>
 
-                    <p class="show-card__genre">
-                        ${show.genres.slice(0, 2).join(" • ")}
-                    </p>
+        <p class="show-card__rating">
+            ⭐ ${rating}
+        </p>
 
-                </div>
-            `;
+        <p class="show-card__genre">
+            ${show.genres.slice(0, 2).join(" • ")}
+        </p>
+
+        <button class="favorite-button">
+            ${isFavorite(show.id) ? "❤️ Quitar" : "🤍 Favorito"}
+        </button>
+
+    </div>
+
+`;
+
+      const favoriteButton = card.querySelector(".favorite-button");
+
+      favoriteButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const added = toggleFavorite(show);
+
+        favoriteButton.textContent = added ? "❤️ Quitar" : "🤍 Favorito";
+      });
 
       card.style.cursor = "pointer";
 
@@ -120,28 +136,44 @@ async function searchShows() {
       card.classList.add("show-card");
 
       card.innerHTML = `
-                <img
-                    src="${image}"
-                    alt="${show.name}"
-                    class="show-card__image"
-                >
 
-                <div class="show-card__info">
+    <img
+        src="${image}"
+        alt="${show.name}"
+        class="show-card__image"
+    >
 
-                    <h3 class="show-card__title">
-                        ${show.name}
-                    </h3>
+    <div class="show-card__info">
 
-                    <p class="show-card__rating">
-                        ⭐ ${rating}
-                    </p>
+        <h3 class="show-card__title">
+            ${show.name}
+        </h3>
 
-                    <p class="show-card__genre">
-                        ${show.genres.slice(0, 2).join(" • ")}
-                    </p>
+        <p class="show-card__rating">
+            ⭐ ${rating}
+        </p>
 
-                </div>
-            `;
+        <p class="show-card__genre">
+            ${show.genres.slice(0, 2).join(" • ")}
+        </p>
+
+        <button class="favorite-button">
+            ${isFavorite(show.id) ? "❤️ Quitar" : "🤍 Favorito"}
+        </button>
+
+    </div>
+
+`;
+
+      const favoriteButton = card.querySelector(".favorite-button");
+
+      favoriteButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const added = toggleFavorite(show);
+
+        favoriteButton.textContent = added ? "❤️ Quitar" : "🤍 Favorito";
+      });
       card.style.cursor = "pointer";
 
       card.addEventListener("click", () => {
