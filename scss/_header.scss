@@ -1,0 +1,22 @@
+@use 'variables' as *;
+
+.header {
+    background-color: #000000;
+    padding: 20px 5%;
+
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__logo {
+        color: $primary-color;
+        font-size: 28px;
+    }
+
+    &__nav a {
+        color: $text-color;
+        text-decoration: none;
+    }
+}

@@ -5,21 +5,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>API Movies</title>
+    <title>API Movies | Descubre series</title>
 
     <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>API Movies</h1>
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__logo">API Movies</h1>
+
+            <nav class="header__nav">
+                <a href="index.html">Inicio</a>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <h2>Descubre tus series favoritas</h2>
+    <main class="main-container">
+
+       <section class="hero">
+
+    <h2>Descubre tus series favoritas</h2>
+
+    <p>Explora un catálogo de series de todo el mundo.</p>
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar una serie..."
+            autocomplete="off"
+        >
+
+        <button id="search-button">
+            Buscar
+        </button>
+
+    </div>
+
+</section>
+
+        <section class="shows-section">
+
+            <h2 class="shows-section__title">Series populares</h2>
+
+            <div id="loading" class="loading">
+                Cargando series...
+            </div>
+
+            <div id="error-message" class="error-message"></div>
+
+            <div id="shows-container" class="shows-container">
+                <!-- Las tarjetas se generarán con JavaScript -->
+            </div>
+
+        </section>
+
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/main.js"></script>
 
 </body>

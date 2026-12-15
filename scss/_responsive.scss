@@ -1,0 +1,42 @@
+.main-container {
+    padding: 30px 5%;
+}
+
+.hero {
+    padding: 50px 0;
+
+    h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #aaaaaa;
+    }
+}
+
+.loading {
+    margin: 20px 0;
+}
+
+.error-message {
+    color: #ff5555;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .shows-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .show-card__image {
+        height: 220px;
+    }
+
+}

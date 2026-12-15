@@ -1,0 +1,54 @@
+@use 'variables' as *;
+
+.shows-section {
+    margin-top: 40px;
+
+    &__title {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+}
+
+.shows-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+}
+
+.show-card {
+    background-color: $secondary-color;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-8px);
+        cursor: pointer;
+    }
+
+    &__image {
+        width: 100%;
+        height: 270px;
+        object-fit: cover;
+        display: block;
+    }
+
+    &__info {
+        padding: 15px;
+    }
+
+    &__title {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    &__rating {
+        color: #ffc107;
+        margin-bottom: 8px;
+    }
+
+    &__genre {
+        font-size: 13px;
+        color: #aaaaaa;
+    }
+}
