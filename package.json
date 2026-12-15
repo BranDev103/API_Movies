@@ -1,0 +1,28 @@
+{
+  "name": "api_movies",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "sass": "sass --watch scss/main.scss css/main.css",
+  "dev": "sass --watch scss/main.scss css/main.css"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BranDev103/API_Movies.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BranDev103/API_Movies/issues"
+  },
+  "homepage": "https://github.com/BranDev103/API_Movies#readme",
+  "dependencies": {
+    "axios": "^1.22.0"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
