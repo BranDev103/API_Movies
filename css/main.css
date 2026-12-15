@@ -1,6 +1,7 @@
 .header {
-  background-color: #000000;
+  background-color: #090909;
   padding: 20px 5%;
+  border-bottom: 1px solid #292929;
 }
 .header__container {
   display: flex;
@@ -9,41 +10,23 @@
 }
 .header__logo {
   color: #e50914;
-  font-size: 28px;
+  font-size: 40px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.header__nav {
+  display: flex;
+  gap: 25px;
 }
 .header__nav a {
   color: #ffffff;
   text-decoration: none;
-}
-
-.search-container {
-  display: flex;
-  max-width: 600px;
-  margin-top: 30px;
-  gap: 10px;
-}
-.search-container input {
-  flex: 1;
-  padding: 15px;
-  border: none;
-  border-radius: 6px;
-  outline: none;
-  font-size: 15px;
-  background-color: #ffffff;
-  color: #141414;
-}
-.search-container button {
-  padding: 15px 25px;
-  border: none;
-  border-radius: 6px;
-  background-color: #e50914;
-  color: #ffffff;
   font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.3s;
+  font-size: 20px;
+  transition: color 0.3s;
 }
-.search-container button:hover {
-  background-color: #b20710;
+.header__nav a:hover {
+  color: #e50914;
 }
 
 .shows-section {
@@ -64,11 +47,11 @@
   background-color: #222222;
   border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .show-card:hover {
   transform: translateY(-8px);
-  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 .show-card__image {
   width: 100%;
@@ -231,6 +214,20 @@
     font-size: 26px;
   }
 }
+.loading {
+  padding: 25px;
+  text-align: center;
+  color: #cccccc;
+  font-size: 16px;
+}
+
+.error-message {
+  padding: 15px;
+  color: #ff5555;
+  text-align: center;
+  font-weight: bold;
+}
+
 * {
   margin: 0;
   padding: 0;

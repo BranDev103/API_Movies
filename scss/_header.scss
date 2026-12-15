@@ -1,8 +1,9 @@
 @use 'variables' as *;
 
 .header {
-    background-color: #000000;
+    background-color: #090909;
     padding: 20px 5%;
+    border-bottom: 1px solid #292929;
 
     &__container {
         display: flex;
@@ -12,44 +13,25 @@
 
     &__logo {
         color: $primary-color;
-        font-size: 28px;
-    }
-
-    &__nav a {
-        color: $text-color;
-        text-decoration: none;
-    }
-}
-
-.search-container {
-    display: flex;
-    max-width: 600px;
-    margin-top: 30px;
-    gap: 10px;
-
-    input {
-        flex: 1;
-        padding: 15px;
-        border: none;
-        border-radius: 6px;
-        outline: none;
-        font-size: 15px;
-        background-color: #ffffff;
-        color: #141414;
-    }
-
-    button {
-        padding: 15px 25px;
-        border: none;
-        border-radius: 6px;
-        background-color: $primary-color;
-        color: #ffffff;
+        font-size: 40px;
         font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.3s;
+        letter-spacing: 1px;
+    }
 
-        &:hover {
-            background-color: #b20710;
+    &__nav {
+        display: flex;
+        gap: 25px;
+
+        a {
+            color: $text-color;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            transition: color 0.3s;
+
+            &:hover {
+                color: $primary-color;
+            }
         }
     }
 }

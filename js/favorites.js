@@ -1,4 +1,3 @@
-// Obtener favoritos almacenados
 function getFavorites() {
 
     return JSON.parse(localStorage.getItem('favorites')) || [];
@@ -7,16 +6,13 @@ function getFavorites() {
 
 // Guardar favoritos
 function saveFavorites(favorites) {
-
     localStorage.setItem('favorites', JSON.stringify(favorites));
-
 }
 
 // Agregar o quitar favoritos
 function toggleFavorite(show) {
 
     let favorites = getFavorites();
-
     const exists = favorites.some(favorite => favorite.id === show.id);
 
     if (exists) {
@@ -40,14 +36,12 @@ function toggleFavorite(show) {
     }
 
     saveFavorites(favorites);
-
     return !exists;
 
 }
 
 // Comprobar si una serie es favorita
 function isFavorite(showId) {
-
     return getFavorites().some(
         favorite => favorite.id === Number(showId)
     );

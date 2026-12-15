@@ -5,22 +5,16 @@ const errorMessage = document.getElementById("error-message");
 const searchInput = document.getElementById("search-input");
 const searchButton = document.getElementById("search-button");
 
-// Función para mostrar las series
+//Función para mostrar las series
 async function loadShows() {
   try {
     loading.style.display = "block";
     errorMessage.textContent = "";
 
-    // Solicitud a la API
     const shows = await tvmazeApi.getShows();
-
-    // Ocultar mensaje de carga
     loading.style.display = "none";
-
-    // Limpiar contenedor
     showsContainer.innerHTML = "";
 
-    // Crear tarjetas dinámicamente
     shows.forEach((show) => {
       const image = show.image
         ? show.image.medium
@@ -70,12 +64,10 @@ async function loadShows() {
         event.stopPropagation();
 
         const added = toggleFavorite(show);
-
         favoriteButton.textContent = added ? "❤️ Quitar" : "🤍 Favorito";
       });
 
       card.style.cursor = "pointer";
-
       card.addEventListener("click", () => {
         window.location.href = `pages/details.html?id=${show.id}`;
       });
@@ -87,7 +79,6 @@ async function loadShows() {
 
     errorMessage.textContent =
       "No fue posible cargar las series. Intenta nuevamente.";
-
     console.error(error);
   }
 }
@@ -106,9 +97,7 @@ async function searchShows() {
     errorMessage.textContent = "";
     showsContainer.innerHTML = "";
 
-    // Consultar el endpoint de búsqueda
     const results = await tvmazeApi.searchShows(query);
-
     loading.style.display = "none";
 
     if (results.length === 0) {
@@ -134,7 +123,6 @@ async function searchShows() {
       const card = document.createElement("article");
 
       card.classList.add("show-card");
-
       card.innerHTML = `
 
     <img
@@ -169,13 +157,11 @@ async function searchShows() {
 
       favoriteButton.addEventListener("click", (event) => {
         event.stopPropagation();
-
         const added = toggleFavorite(show);
 
         favoriteButton.textContent = added ? "❤️ Quitar" : "🤍 Favorito";
       });
       card.style.cursor = "pointer";
-
       card.addEventListener("click", () => {
         window.location.href = `pages/details.html?id=${show.id}`;
       });
@@ -185,15 +171,11 @@ async function searchShows() {
     loading.style.display = "none";
 
     errorMessage.textContent = "Error al buscar series. Intenta nuevamente.";
-
     console.error(error);
   }
 }
 
-// Evento del botón de búsqueda
 searchButton.addEventListener("click", searchShows);
-
-// Buscar al presionar Enter
 searchInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     searchShows();

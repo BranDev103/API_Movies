@@ -7,8 +7,7 @@ function loadFavorites() {
 
   if (favorites.length === 0) {
     favoritesContainer.innerHTML = `
-            <p>Aún no tienes series favoritas.</p>
-        `;
+            <p>Aún no tienes series favoritas.</p>`;
 
     return;
   }
@@ -47,13 +46,8 @@ function loadFavorites() {
     card
       .querySelector(".favorite-button")
       .addEventListener("click", (event) => {
-        // Evitar que el evento llegue a la tarjeta
         event.stopPropagation();
-
-        // Eliminar de favoritos
         toggleFavorite(show);
-
-        // Actualizar la lista
         loadFavorites();
       });
 
@@ -62,7 +56,6 @@ function loadFavorites() {
     });
 
     card.style.cursor = "pointer";
-
     favoritesContainer.appendChild(card);
   });
 }

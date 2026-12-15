@@ -1,94 +1,103 @@
-@use 'variables' as *;
+@use "variables" as *;
 .main-container {
-    padding: 30px 5%;
+  padding: 30px 5%;
 }
 
 .hero {
-    padding: 50px 0;
+  padding: 50px 0;
 
-    h2 {
-        font-size: 36px;
-        margin-bottom: 15px;
-    }
+  h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+  }
 
-    p {
-        color: #aaaaaa;
-    }
+  p {
+    color: #aaaaaa;
+  }
 }
 
 .loading {
-    margin: 20px 0;
+  margin: 20px 0;
 }
 
 .error-message {
-    color: #ff5555;
-    margin: 20px 0;
+  color: #ff5555;
+  margin: 20px 0;
 }
 
 @media (max-width: 600px) {
+  .hero h2 {
+    font-size: 27px;
+  }
 
-    .hero h2 {
-        font-size: 27px;
-    }
+  .shows-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
 
-    .shows-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .show-card__image {
-        height: 220px;
-    }
-
+  .show-card__image {
+    height: 220px;
+  }
 }
 
 .search-container {
-    display: flex;
-    max-width: 600px;
-    margin-top: 30px;
-    gap: 10px;
+  display: flex;
+  max-width: 600px;
+  margin-top: 30px;
+  gap: 10px;
 
-    input {
-        flex: 1;
-        padding: 15px;
-        border: none;
-        border-radius: 6px;
-        outline: none;
-        font-size: 15px;
-        background-color: #ffffff;
-        color: #141414;
+  input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #141414;
+  }
+
+  button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 6px;
+    background-color: $primary-color;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: #b20710;
     }
-
-    button {
-        padding: 15px 25px;
-        border: none;
-        border-radius: 6px;
-        background-color: $primary-color;
-        color: #ffffff;
-        font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.3s;
-
-        &:hover {
-            background-color: #b20710;
-        }
-    }
+  }
 }
 
 @media (max-width: 700px) {
+  .show-details {
+    grid-template-columns: 1fr;
 
-    .show-details {
-        grid-template-columns: 1fr;
-
-        &__image-container {
-            max-width: 280px;
-            margin: auto;
-        }
-
-        &__info h2 {
-            font-size: 26px;
-        }
+    &__image-container {
+      max-width: 280px;
+      margin: auto;
     }
 
+    &__info h2 {
+      font-size: 26px;
+    }
+  }
 }
 
+.loading {
+  padding: 25px;
+  text-align: center;
+  color: #cccccc;
+  font-size: 16px;
+}
+
+.error-message {
+  padding: 15px;
+  color: #ff5555;
+  text-align: center;
+  font-weight: bold;
+}

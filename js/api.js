@@ -2,7 +2,7 @@ const API_URL = 'https://api.tvmaze.com';
 
 const tvmazeApi = {
 
-    // Obtener listado de series
+    //Funcion para obtener todas las series
     getShows: async function () {
         try {
             const response = await axios.get(`${API_URL}/shows?page=0`);
@@ -13,7 +13,7 @@ const tvmazeApi = {
         }
     },
 
-    // Buscar series por nombre
+    //Funcion para buscar series por nombre
     searchShows: async function (query) {
         try {
             const response = await axios.get(
@@ -26,7 +26,7 @@ const tvmazeApi = {
         }
     },
 
-    // Obtener información de una serie específica
+    //Funcion para obtener información de una serie específica
     getShowDetails: async function (id) {
         try {
             const response = await axios.get(`${API_URL}/shows/${id}`);
