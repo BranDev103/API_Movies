@@ -20,3 +20,36 @@
         text-decoration: none;
     }
 }
+
+.search-container {
+    display: flex;
+    max-width: 600px;
+    margin-top: 30px;
+    gap: 10px;
+
+    input {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+        font-size: 15px;
+        background-color: #ffffff;
+        color: #141414;
+    }
+
+    button {
+        padding: 15px 25px;
+        border: none;
+        border-radius: 6px;
+        background-color: $primary-color;
+        color: #ffffff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+
+        &:hover {
+            background-color: #b20710;
+        }
+    }
+}
